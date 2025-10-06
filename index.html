@@ -1,78 +1,54 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product Manager</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahsulotlar</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
     <h1>Mahsulotlar Boshqaruvi</h1>
 
-    <div class="main-content">
-      <div class="left-panel">
-        <div class="form-container">
-          <h2>Yangi Mahsulot Qo'shish</h2>
-          <form id="productForm">
-            <div class="form-group">
-              <label for="productName">Mahsulot nomi</label>
-              <input type="text" id="productName" placeholder="Masalan: Telefon" required />
-            </div>
+    <div class="content">
+      <div class="form-box">
+        <h3>Yangi mahsulot qo‘shish</h3>
+        <form id="productForm">
+          <input type="text" id="name" placeholder="Mahsulot nomi" required>
+          <input type="url" id="image" placeholder="Rasm URL">
+          <input type="number" id="price" placeholder="Narxi" required>
+          <input type="number" id="stock" placeholder="Soni" required>
 
-            <div class="form-group">
-              <label for="productImage">Rasm URL</label>
-              <input type="url" id="productImage" placeholder="https://example.com/image.jpg" />
-            </div>
+          <label><input type="checkbox" id="hasDiscount"> Skidka bor</label>
+          <div id="discountBox" style="display:none;">
+            <input type="number" id="discount" placeholder="Skidka foizi">
+          </div>
 
-            <div class="form-group">
-              <label for="productPrice">Narxi ($)</label>
-              <input type="number" id="productPrice" min="0" step="0.01" required />
-            </div>
-
-            <div class="form-group">
-              <label for="productStock">Sotib olish soni</label>
-              <input type="number" id="productStock" min="0" required />
-            </div>
-
-            <div class="form-group checkbox-group">
-              <label>
-                <input type="checkbox" id="hasDiscount" /> Skidka bor
-              </label>
-            </div>
-
-            <div class="form-group" id="discountGroup" style="display: none;">
-              <label for="discountPercent">Skidka foizi</label>
-              <input type="number" id="discountPercent" min="0" max="100" step="1" />
-            </div>
-
-            <div class="form-buttons">
-              <button type="submit" id="submitBtn" class="btn btn-primary">Qo'shish</button>
-              <button type="button" id="cancelBtn" class="btn btn-secondary" style="display: none;">Bekor qilish</button>
-            </div>
-          </form>
-        </div>
+          <button type="submit" id="addBtn">Qo‘shish</button>
+          <button type="button" id="cancelBtn" style="display:none;">Bekor qilish</button>
+        </form>
       </div>
 
-      <div class="right-panel">
-        <div class="products-container">
-          <h2>Mahsulotlar Ro'yxati</h2>
-          <div class="table-container">
-            <table id="productsTable">
-              <thead>
-                <tr>
-                  <th>Rasm</th>
-                  <th>Nomi</th>
-                  <th>Narxi</th>
-                  <th>Soni</th>
-                  <th>Skidka</th>
-                  <th>Amallar</th>
-                </tr>
-              </thead>
-              <tbody id="productsList">
-              </tbody>
-            </table>
-          </div>
+      <div class="list-box">
+        <h3>Mahsulotlar ro‘yxati</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rasm</th>
+              <th>Nomi</th>
+              <th>Narxi</th>
+              <th>Soni</th>
+              <th>Skidka</th>
+              <th>Amal</th>
+            </tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+
+        <div class="cart">
+          <h3>Savat</h3>
+          <ul id="cartList"></ul>
+          <p id="cartTotal">Jami: $0</p>
         </div>
       </div>
     </div>
